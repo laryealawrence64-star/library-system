@@ -1,0 +1,151 @@
+<?php
+session_start();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header-section">
+        <h1>Library Management System</h1>
+        <p class="header-subtitle">Manage your library collection and borrowing with ease</p>
+    </div>
+    
+    <div class="container" id="container">
+        <!-- Display error/success messages -->
+        <?php if (isset($_SESSION['error'])): ?>
+            <div class="message error-message">
+                <?php 
+                echo htmlspecialchars($_SESSION['error']); 
+                unset($_SESSION['error']);
+                ?>
+            </div>
+        <?php endif; ?>
+        
+        <?php if (isset($_SESSION['success'])): ?>
+            <div class="message success-message">
+                <?php 
+                echo htmlspecialchars($_SESSION['success']); 
+                unset($_SESSION['success']);
+                ?>
+            </div>
+        <?php endif; ?>
+
+        <!-- Signup Form -->
+        <div class="form-container signup-container">
+            <form action="signup.php" method="POST">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join our library community</p>
+                <div class="input-group">
+                    <input type="text" name="name" placeholder="Full Name" required />
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email Address" required />
+                </div>
+                <div class="input-group">
+                    <input type="tel" name="phone" placeholder="Phone Number" />
+                </div>
+                <div class="input-group password-group">
+                    <input type="password" name="password" placeholder="Password" required minlength="6" id="signupPassword" />
+                    <span class="toggle-password" onclick="togglePassword('signupPassword', this)">👁️</span>
+                </div>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+
+        <!-- Member Login Form -->
+        <div class="form-container login-container">
+            <form action="login.php" method="POST" id="memberLoginForm">
+                <div class="library-icon">📚</div>
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Member Login</p>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email Address" required />
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required />
+                </div>
+                <button type="submit">Sign In</button>
+                <div class="switch-mode">
+                    <p>Are you a librarian? <span class="link" id="switchToLibrarian">Login as Librarian</span></p>
+                </div>
+            </form>
+
+            <!-- Librarian Login Form -->
+            <form action="librarian_login.php" method="POST" id="librarianLoginForm" style="display: none;">
+                <div class="library-icon">👨‍💼</div>
+                <h2>Librarian Portal</h2>
+                <p class="subtitle">Staff Login</p>
+                <div class="input-group">
+                    <input type="text" name="librarian_id" placeholder="Librarian ID" required />
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required />
+                </div>
+                <button type="submit">Access Portal</button>
+                <div class="switch-mode">
+                    <p>Are you a member? <span class="link" id="switchToMember">Login as Member</span></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Overlay Panel -->
+        <div class="overlay-container">
+            <div class="overlay">
+                <!-- Left Overlay Panel (Sign In) -->
+                <div class="overlay-panel overlay-left">
+                    <div class="library-icon">📖</div>
+                    <h2>Already a Member?</h2>
+                    <p>Sign in to continue your reading journey and manage your borrowed books</p>
+                    <button class="ghost-button" id="signIn">Sign In</button>
+                </div>
+                
+                <!-- Right Overlay Panel (Sign Up) -->
+                <div class="overlay-panel overlay-right">
+                    <div class="library-icon">📚</div>
+                    <h2>New to Our Library?</h2>
+                    <p>Create an account to explore our vast collection and start borrowing books today</p>
+                    <button class="ghost-button" id="signUp">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // These JavaScript functions are REQUIRED for the animations
+        // They cannot be replaced with PHP as they handle client-side interactions
+        
+        const signUpButton = document.getElementById('signUp');
+        const signInButton = document.getElementById('signIn');
+        const container = document.getElementById('container');
+        const switchToLibrarian = document.getElementById('switchToLibrarian');
+        const switchToMember = document.getElementById('switchToMember');
+        const memberLoginForm = document.getElementById('memberLoginForm');
+        const librarianLoginForm = document.getElementById('librarianLoginForm');
+
+        // Switch between signup and login
+        signUpButton.addEventListener('click', () => {
+            container.classList.add('signup-mode');
+        });
+
+        signInButton.addEventListener('click', () => {
+            container.classList.remove('signup-mode');
+        });
+
+        // Switch between member and librarian login
+        switchToLibrarian.addEventListener('click', () => {
+            memberLoginForm.style.display = 'none';
+            librarianLoginForm.style.display = 'flex';
+        });
+
+        switchToMember.addEventListener('click', () => {
+            librarianLoginForm.style.display = 'none';
+            memberLoginForm.style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
